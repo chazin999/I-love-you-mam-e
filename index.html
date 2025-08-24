@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Minha Mãe</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff5f8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Esconde a segunda tela inicialmente */
+    .tela {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .ativa {
+      display: flex;
+    }
+
+    h1, h2 {
+      color: #d63384;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: aparecer 2s ease-in-out forwards;
+    }
+
+    /* Quadrado fofinho */
+    .mensagem-box {
+      background: #ffe6f0;
+      border: 5px dashed #ffd633;
+      border-radius: 30px;
+      padding: 30px;
+      max-width: 700px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+      animation: aparecer 2s ease-in-out forwards;
+    }
+
+    .mensagem-box p {
+      font-size: 1.5rem;
+      color: #b30059;
+      font-weight: bold;
+      line-height: 1.8;
+    }
+
+    button {
+      background: #ff4da6;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    .coraçao, .flor {
+      position: absolute;
+      font-size: 2rem;
+      animation: subir 5s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes subir {
+      from {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Primeira Tela -->
+  <div class="tela ativa" id="tela1">
+    <h1>💖 Para a Melhor Mãe do Mundo💖</h1>
+    <h1>Criado por Marcos Paulo</h1>
+    <button onclick="mostrarTela2()">Clique Aqui, Mamãe</button>
+  </div>
+
+  <!-- Segunda Tela -->
+  <div class="tela" id="tela2">
+    <h2>🌸 Surpresa Para Você, Mamãe 🌸</h2>
+    <div class="mensagem-box">
+      <p>💖 Mãe, você é meu maior presente, meu porto seguro e meu exemplo de amor eterno.  
+      Obrigado por sempre estar ao meu lado.  
+      Te amo infinitamente! 💖</p>
+    </div>
+    <button onclick="voltarInicio()">⬅ Voltar</button>
+  </div>
+
+  <script>
+    function mostrarTela2() {
+      document.getElementById("tela1").classList.remove("ativa");
+      document.getElementById("tela2").classList.add("ativa");
+
+      // iniciar corações e flores
+      setInterval(soltarAnimacoes, 800);
+    }
+
+    function voltarInicio() {
+      document.getElementById("tela2").classList.remove("ativa");
+      document.getElementById("tela1").classList.add("ativa");
+    }
+
+    function soltarAnimacoes() {
+      for (let i = 0; i < 5; i++) {
+        let elemento = document.createElement('div');
+        elemento.className = Math.random() > 0.5 ? 'coraçao' : 'flor';
+        elemento.innerHTML = elemento.className === 'coraçao' ? '💖' : '🌸';
+        elemento.style.left = Math.random() * 100 + 'vw';
+        elemento.style.animationDuration = (3 + Math.random() * 4) + 's';
+        document.body.appendChild(elemento);
+
+        setTimeout(() => {
+          elemento.remove();
+        }, 7000);
+      }
+    }
+  </script>
+</body>
+</html>

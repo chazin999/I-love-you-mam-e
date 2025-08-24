@@ -1,0 +1,99 @@
+/* style.css */
+
+/* Corpo da página */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ffe6f0, #fff5f8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Telas (inicial e mensagem) */
+.tela {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100%;
+  padding: 20px;
+}
+
+.ativa {
+  display: flex;
+}
+
+/* Títulos */
+h1, h2 {
+  color: #d63384;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  animation: aparecer 2s ease-in-out forwards;
+}
+
+/* Caixa da mensagem carinhosa */
+.mensagem-box {
+  background: #ffe6f0;
+  border: 5px dashed #ffd633;
+  border-radius: 30px;
+  padding: 30px;
+  max-width: 700px;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+  animation: aparecer 2s ease-in-out forwards;
+}
+
+.mensagem-box p {
+  font-size: 1.5rem;
+  color: #b30059;
+  font-weight: bold;
+  line-height: 1.8;
+}
+
+/* Botões */
+button {
+  background: #ff4da6;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+  margin-top: 20px;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Animação de aparecer */
+@keyframes aparecer {
+  from {opacity: 0; transform: scale(0.8);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+/* Corações e flores animados */
+.coraçao, .flor {
+  position: absolute;
+  font-size: 2rem;
+  animation: subir 5s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.2);
+    opacity: 0;
+  }
+}
